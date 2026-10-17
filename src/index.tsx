@@ -1,20 +1,13 @@
 import { StrictMode } from 'react';
 import ReactDOM from 'react-dom/client';
-// Components
-import ErrorBoundary from '@components/errors/ErrorBoundary';
-// Pages
-import App from '@pages/App';
 // Internal
+import { Bootstrap } from './Bootstrap';
 import reportWebVitals from './reportWebVitals';
-// Sass
-import 'styles/index.scss';
 
 const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);
 root.render(
   <StrictMode>
-    <ErrorBoundary>
-      <App />
-    </ErrorBoundary>
+    <Bootstrap />
   </StrictMode>,
 );
 

@@ -41,20 +41,33 @@ export default defineConfig({
     sourcemap: false,
     rollupOptions: {
       output: {
-        manualChunks(id) {
-          // Vendor splitting for better caching
-          if (id.includes('node_modules')) {
-            if (id.includes('react') || id.includes('react-dom')) {
-              return 'react-vendor';
-            }
-            if (id.includes('antd') || id.includes('@ant-design')) {
-              return 'antd-vendor';
-            }
-            if (id.includes('firebase')) {
-              return 'firebase-vendor';
-            }
-            return 'vendor';
-          }
+        codeSplitting: {
+          groups: [
+            {
+              name: 'bootstrap-vendor',
+              test: /node_modules|vite\/preload-helper/,
+              tags: ['$initial'],
+              priority: 1,
+            },
+            {
+              name(id) {
+                // Keep initial dependencies separate from the deferred application's vendors.
+                if (id.includes('node_modules')) {
+                  if (id.includes('react') || id.includes('react-dom')) {
+                    return 'react-vendor';
+                  }
+                  if (id.includes('antd') || id.includes('@ant-design')) {
+                    return 'antd-vendor';
+                  }
+                  if (id.includes('firebase')) {
+                    return 'firebase-vendor';
+                  }
+                  return 'vendor';
+                }
+                return null;
+              },
+            },
+          ],
         },
       },
     },

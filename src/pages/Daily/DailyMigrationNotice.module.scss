@@ -1,0 +1,51 @@
+.notice {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem;
+  background: #181320;
+  color: #f7f4ef;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+
+  a {
+    color: #c9b0ed;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+
+    &:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 4px;
+    }
+  }
+}
+
+.logo {
+  display: block;
+  width: min(100%, 20rem);
+  height: auto;
+}
+
+.message {
+  max-width: 36rem;
+  margin: 0;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  line-height: 1.6;
+}
+
+.link {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.25rem, 4vw, 2rem);
+  font-weight: 700;
+}
+
+:global(body):has(.notice) {
+  margin: 0;
+}

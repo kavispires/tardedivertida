@@ -1,3 +1,7 @@
+// ==========================================
+// SHARED PRIMITIVES
+// ==========================================
+
 export type UID = string;
 export type Language = 'en' | 'pt';
 export type DualLanguageValue<T = string> = { en: T; pt: T };
@@ -1186,7 +1190,7 @@ export interface DailyHistoryYearEventsData {
 /**
  * Represents a quote from a song lyric, including details about the song and its content.
  */
-type SongLyricQuoteData = {
+export type SongLyricQuoteData = {
   /**
    * The unique identifier for the song lyric quote.
    */
