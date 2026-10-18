@@ -18,8 +18,51 @@
   border: 1px solid get-color("white");
 }
 
-.examined-mini-card .ant-image-img {
+.examined-mini-card > .ant-image-img {
   border-radius: get-unit(2);
+}
+
+.mini-digital-clock {
+  display: grid;
+  grid-template-columns: 1fr 0.25fr 1fr 1fr;
+  place-items: center;
+
+  border-radius: get-unit(6);
+  border: get-unit(2) outset get-color("black");
+  background: get-color("black", 2);
+  color: get-color("white");
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  font-size: 1.5rem;
+  padding: get-unit(0 2);
+  margin-left: get-unit(2);
+
+  &__digit {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 24px;
+    aspect-ratio: 2 / 3;
+    // background: red;
+  }
+
+  &__separator {
+    animation: clock-separator-blink 1.5s step-end infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+  }
+}
+
+@keyframes clock-separator-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
 }
 
 .b-card-target-glow {
@@ -29,4 +72,9 @@
 .b-target-hand {
   padding: get-unit(2);
   border-radius: get-unit(2);
+}
+
+.b-lie-detector-alert {
+  font-weight: bold;
+  color: get-color("red");
 }

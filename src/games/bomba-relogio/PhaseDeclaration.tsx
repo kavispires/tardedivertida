@@ -18,6 +18,7 @@ import type { PhaseDeclarationState } from './utils/types';
 import { BOMBA_RELOGIO_PHASES } from './utils/constants';
 import { useOnSubmitDeclarationAPIRequest } from './utils/api-requests';
 import { useActivePlayers } from './utils/useActivePlayers';
+import { RedWireHighlight } from './components/Highlights';
 import { StepDeclaration } from './StepDeclaration';
 
 export function PhaseDeclaration({ players, state, user }: PhaseProps<PhaseDeclarationState>) {
@@ -68,8 +69,11 @@ export function PhaseDeclaration({ players, state, user }: PhaseProps<PhaseDecla
         >
           <Surface contained>
             <Translate
-              en={`There's a bomb in the building and terrorists among us! We need to cut all ${state.dataCounts.wires} red wires!!!`}
-              pt={`Há uma bomba no prédio e terroristas entre nós! Precisamos cortar todos os ${state.dataCounts.wires} fios vermelhos!!!`}
+              en="There's a bomb in the building and terrorists among us! We need to cut all {redWires} red wires!!!"
+              pt="Há uma bomba no prédio e terroristas entre nós! Precisamos cortar todos os {redWires} fios vermelhos!!!"
+              values={{
+                redWires: <RedWireHighlight>{state.dataCounts.wires}</RedWireHighlight>,
+              }}
             />
           </Surface>
         </RoundAnnouncement>

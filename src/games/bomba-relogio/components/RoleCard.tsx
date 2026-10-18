@@ -1,10 +1,9 @@
 // Ant Design Resources
-import { Flex } from 'antd';
+import { Avatar, Flex } from 'antd';
 // Components
 import { ImageCard } from '@components/image-cards/ImageCard';
 import { Translate } from '@components/language/Translate';
 import { RuleInstruction } from '@components/text/RuleInstruction';
-import { TextHighlight } from '@components/text/TextHighlight';
 // Internal
 import { ROLE_IMAGES_NAMES } from '../utils/constants';
 import type { DataCounts } from '../utils/types';
@@ -17,6 +16,19 @@ type RoleCard = {
 
 export function RoleCard({ role = 'agent', dataCounts }: RoleCard) {
   const minAgents = dataCounts.wires - dataCounts.terrorists;
+
+  const instructionValues = {
+    agent: (text: string) => <AgentHighlight>{text}</AgentHighlight>,
+    terrorist: (text: string) => <TerroristHighlight>{text}</TerroristHighlight>,
+    bomb: (text: string) => <BombHighlight>{text}</BombHighlight>,
+    redWires: (text: string) => (
+      <RedWireHighlight>
+        {dataCounts.wires} {text}
+      </RedWireHighlight>
+    ),
+    minAgentsCount: <Avatar size="small">{minAgents}</Avatar>,
+    maxAgentCount: <Avatar size="small">{dataCounts.agents}</Avatar>,
+  };
 
   return (
     <Flex
@@ -44,17 +56,7 @@ export function RoleCard({ role = 'agent', dataCounts }: RoleCard) {
             Seu objetivo é encontrar a <bomb>bomba</bomb> OU prevenir que os agentes cortem os <redWires>fios vermelhos</redWires> até o final da última rodada.
             <br/>
             Há {minAgentsCount} ou {maxAgentCount} agentes no jogo, o resto é terrorista."
-            values={{
-              terrorist: (text: string) => <TerroristHighlight>{text}</TerroristHighlight>,
-              bomb: (text: string) => <BombHighlight>{text}</BombHighlight>,
-              redWires: (text: string) => (
-                <RedWireHighlight>
-                  {dataCounts.wires} {text}
-                </RedWireHighlight>
-              ),
-              minAgentsCount: <TextHighlight>{minAgents}</TextHighlight>,
-              maxAgentCount: <TextHighlight>{dataCounts.agents}</TextHighlight>,
-            }}
+            values={instructionValues}
           />
         ) : (
           <Translate
@@ -68,17 +70,7 @@ export function RoleCard({ role = 'agent', dataCounts }: RoleCard) {
             Seu objetivo é cortar todos os <redWires>fios vermelhos</redWires> e nunca a <bomb>bomba</bomb>!
             <br/>
             Há {minAgentsCount} ou {maxAgentCount} agentes no jogo, o resto é terrorista."
-            values={{
-              agent: (text: string) => <AgentHighlight>{text}</AgentHighlight>,
-              redWires: (text: string) => (
-                <RedWireHighlight>
-                  {dataCounts.wires} {text}
-                </RedWireHighlight>
-              ),
-              bomb: (text: string) => <BombHighlight>{text}</BombHighlight>,
-              minAgentsCount: <TextHighlight>{minAgents}</TextHighlight>,
-              maxAgentCount: <TextHighlight>{dataCounts.agents}</TextHighlight>,
-            }}
+            values={instructionValues}
           />
         )}
       </RuleInstruction>

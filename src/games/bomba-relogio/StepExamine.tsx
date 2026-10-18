@@ -1,6 +1,7 @@
 import { sortBy } from 'lodash';
+import { useMemo } from 'react';
 // Ant Design Resources
-import { Flex } from 'antd';
+import { Divider, Flex, Tooltip } from 'antd';
 // Types
 import type { GameRound, GamePlayers, GamePlayer } from 'types/game';
 // Hooks
@@ -63,9 +64,17 @@ export function StepExamine({
 }: StepDeclarationProps) {
   const sortedPlayers = useSortedPlayers(players);
 
-  const neededWires = dataCounts.wires - (status.revealed ?? 0);
-  const roundCuts = sortBy(Object.keys(status.cut)).map((key) => status.cut[key]);
-  const targetPlayer = currentTargetPlayerId ? players[currentTargetPlayerId] : null;
+  const { neededWires, roundCuts, targetPlayer, timeLeft } = useMemo(() => {
+    const neededWires = dataCounts.wires - (status.revealed ?? 0);
+    const roundCuts = sortBy(Object.keys(status.cut)).map((key) => status.cut[key]);
+    const targetPlayer = currentTargetPlayerId ? players[currentTargetPlayerId] : null;
+    const cardsPerRound = Object.keys(players).length;
+    const totalTime = round.total * cardsPerRound;
+    const timePassed = (round.current - 1) * cardsPerRound + Object.keys(status.cut).length;
+    const timeLeft = totalTime - timePassed;
+
+    return { neededWires, roundCuts, targetPlayer, timeLeft };
+  }, [dataCounts.wires, status.revealed, status.cut, currentTargetPlayerId, players, round]);
 
   useMock(() => {
     if (isTheCurrentInvestigator && !currentTargetPlayerId && status.outcome === OUTCOME.CONTINUE) {
@@ -98,12 +107,12 @@ export function StepExamine({
 
       <RuleInstruction type="action">
         <Translate
-          en="If you are an agent, you want to find out where the <redWiresNeeded>red wires</redWiresNeeded> are to defuse the bomb!
+          en="If you are an agent, you want to find out where the <redWiresNeeded>red wires</redWiresNeeded> that are missing to defuse the bomb!
           <br/>
-          If you are a terrorist, you want to mislead the agents so they reveal the bomb or fail to find the red wires until the game ends."
-          pt="Se você é um agente, você quer descobrir onde estão os <redWiresNeeded>fios vermelhos</redWiresNeeded> para desarmar a bomba!
+          If you are a terrorist, you want to mislead the agents so they reveal the bomb or fail to find the red wires until bomb explodes."
+          pt="Se você é um agente, você quer descobrir onde estão os <redWiresNeeded>fios vermelhos</redWiresNeeded> que faltam para desarmar a bomba!
           <br/>
-          Se você é um terrorista, você quer enganar os agentes para que eles revelem a bomba ou não encontrem os fios vermelhos até o jogo acabar."
+          Se você é um terrorista, você quer enganar os agentes para que eles revelem a bomba ou não encontrem os fios vermelhos até a bomba explodir."
           values={{
             redWiresNeeded: (text) => (
               <RedWireHighlight>
@@ -116,39 +125,83 @@ export function StepExamine({
         {lieDetectorStatus.someoneIsLying && (
           <>
             <br />
-            <Translate
-              en="Someone is lying this round! When we started, there were {neededWires} red wires and {totalWiresDeclared} were declared."
-              pt="Alguém está mentindo nessa rodada! Quando começamos, faltavam {neededWires} fios vermelhos e {totalWiresDeclared} foram declarados."
-              values={{
-                neededWires: lieDetectorStatus.neededWires,
-                totalWiresDeclared: lieDetectorStatus.totalWiresDeclared,
-              }}
-            />
+            <span className="b-lie-detector-alert">
+              <Translate
+                en="Someone is lying this round! When we started, there were {neededWires} red wires and {totalWiresDeclared} were declared."
+                pt="Alguém está mentindo nessa rodada! Quando começamos, faltavam {neededWires} fios vermelhos e {totalWiresDeclared} foram declarados."
+                values={{
+                  neededWires: lieDetectorStatus.neededWires,
+                  totalWiresDeclared: lieDetectorStatus.totalWiresDeclared,
+                }}
+              />
+            </span>
           </>
         )}
 
-        {roundCuts.length > 0 && (
-          <>
-            <br />
-            <Flex
-              justify="center"
-              align="center"
+        <br />
+        <Flex
+          justify="space-evenly"
+          align="center"
+        >
+          <Flex
+            justify="center"
+            align="center"
+          >
+            <span>
+              <strong>
+                <Translate
+                  en="Cards cut this round:"
+                  pt="Cartas cortadas nesta rodada:"
+                />
+              </strong>
+            </span>
+            {roundCuts.length === 0 && <span>-</span>}
+            {roundCuts.map((card) => {
+              return (
+                <ImageCard
+                  key={card.id}
+                  cardWidth={32}
+                  cardId={CARD_IMAGE_NAMES[card.type]}
+                  preview={false}
+                  className="examined-mini-card"
+                />
+              );
+            })}{' '}
+            <strong>/ {dataCounts.wires}</strong>
+          </Flex>
+
+          <Divider orientation="vertical" />
+
+          <Flex
+            justify="center"
+            align="center"
+          >
+            <span>
+              <strong>
+                <Translate
+                  en="Time for the bomb to explode:"
+                  pt="Hora da bomba explodir:"
+                />
+              </strong>
+            </span>
+
+            <Tooltip
+              title={
+                <Translate
+                  en="Total number of cards to be cut until the end of the game"
+                  pt="Número de cartas totais a serem cortadas até o fim do jogo"
+                />
+              }
             >
-              {roundCuts.map((card) => {
-                return (
-                  <ImageCard
-                    key={card.id}
-                    cardWidth={32}
-                    cardId={CARD_IMAGE_NAMES[card.type]}
-                    preview={false}
-                    className="examined-mini-card"
-                  />
-                );
-              })}{' '}
-              <strong>/ {dataCounts.wires}</strong>
-            </Flex>
-          </>
-        )}
+              <div className="mini-digital-clock">
+                <span className="mini-digital-clock__digit">0</span>
+                <span className="mini-digital-clock__separator">:</span>
+                <span className="mini-digital-clock__digit">{Math.ceil(timeLeft / 10)}</span>
+                <span className="mini-digital-clock__digit">{timeLeft % 10}</span>
+              </div>
+            </Tooltip>
+          </Flex>
+        </Flex>
       </RuleInstruction>
 
       <Flex

@@ -99,7 +99,7 @@ export function StepDeclaration({
                 en="We already found <redWireHighlight>red wires</redWireHighlight>."
                 pt="Já encontramos <RedWireHighlight>fios vermelhos</RedWireHighlight>."
                 values={{
-                  redWireHighlight: (content) => <RedWireHighlight>{content}</RedWireHighlight>,
+                  RedWireHighlight: (content) => <RedWireHighlight>{content}</RedWireHighlight>,
                 }}
               />
             </strong>
