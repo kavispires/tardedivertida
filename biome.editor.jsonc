@@ -1,0 +1,11 @@
+{
+  "extends": ["./biome.jsonc"],
+  "linter": {
+    "rules": {
+      "suspicious": {
+        // Project-wide indexing can loop in the language server; keep this check in the CLI.
+        "noDeprecatedImports": "off"
+      }
+    }
+  }
+}

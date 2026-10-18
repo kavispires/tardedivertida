@@ -1,4 +1,13 @@
 {
+  "biome.configurationPath": "biome.editor.jsonc",
+  "biome.lsp.trace.server": "off",
+  "files.watcherExclude": {
+    "**/build/**": true,
+    "**/coverage/**": true,
+    "**/dist/**": true,
+    "**/functions/lib/**": true,
+    "**/*.log": true
+  },
   "cSpell.words": [
     "adedanhx",
     "alienigena",

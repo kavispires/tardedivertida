@@ -13,14 +13,15 @@
   "files": {
     "ignoreUnknown": true,
     "includes": [
-      "**/src/**",
-      "!**/node_modules",
-      "!**/dist",
-      "!**/coverage",
-      "!**/public",
-      "!**/build",
-      "!**/out",
-      "!**/lib"
+      "src/**",
+      "functions/src/**",
+      "!!**/node_modules",
+      "!!**/dist",
+      "!!**/coverage",
+      "!!**/public",
+      "!!**/build",
+      "!!**/out",
+      "!!**/lib"
     ]
   },
   "formatter": {
