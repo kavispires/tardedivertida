@@ -1,0 +1,1 @@
+import{B as e}from"./vendor-DVORM70F.js";import{B as t}from"./react-vendor-D6d8OBy3.js";var n=new e({loaders:{}}),r=(e,t)=>{n.setState(n=>({...n,[e]:t}))};function i(){let{loaders:e}=t(n,e=>e);return{isLoading:Object.values(e).some(e=>e),setLoader:r,isKeyLoading:t=>!!e[t]}}export{i as t};

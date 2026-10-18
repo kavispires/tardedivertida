@@ -1,0 +1,1 @@
+function e(e){let t=`https://www.kavispires.com`;switch(e){case`assets`:return`${t}/td-assets`;case`classic`:return`${t}/td-classic/images`;case`images`:return`${t}/td-images/images`;case`resources`:return`${t}/td-resources/resources`;case`sprites`:return`${t}/td-sprites/sprites`;default:throw Error(`Invalid library`)}}export{e as t};

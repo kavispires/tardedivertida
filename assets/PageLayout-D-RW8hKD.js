@@ -1,0 +1,1 @@
+import{n as e}from"./bootstrap-vendor-CI5gzBSh.js";import{Ar as t,Mn as n}from"./antd-vendor-DHBb4fCn.js";var r={pageLayout:`_pageLayout_1ghgm_1`},i=e(),a=({className:e,...a})=>(0,i.jsx)(n,{className:t(r.pageLayout,e),...a}),o=e=>(0,i.jsx)(n,{...e});export{a as n,o as t};

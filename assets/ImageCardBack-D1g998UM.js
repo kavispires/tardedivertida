@@ -1,0 +1,1 @@
+import{n as e}from"./bootstrap-vendor-CI5gzBSh.js";import{t}from"./ImageCard-B38OD4z5.js";var n=e(),r=({cardId:e=`back-default`,...r})=>(0,n.jsx)(t,{cardId:e,...r});export{r as t};

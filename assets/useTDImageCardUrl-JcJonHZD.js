@@ -1,0 +1,1 @@
+import{a as e}from"./rolldown-runtime-Cyuzqnbw.js";import{o as t}from"./bootstrap-vendor-CI5gzBSh.js";import{t as n}from"./useTDBaseUrl-UpCwPpuo.js";var r=e(t(),1);function i(e,t=`images`){return`${n(t)}/${(0,r.useMemo)(()=>e.replace(/-/g,`/`),[e])}.jpg`}export{i as t};

@@ -1,0 +1,1 @@
+import{n as e}from"./bootstrap-vendor-CI5gzBSh.js";import{Gn as t}from"./antd-vendor-DHBb4fCn.js";import{O as n}from"./helpers-CTmKqaSU.js";var r=e(),i=({avatarId:e,withBorder:i,...a})=>{let o=n[e];return(0,r.jsx)(t,{...a,style:{...a.style,backgroundColor:a.style?.backgroundColor||o?.color,border:a.style?.border||(i?`3px solid ${o?.color}`:`none`)}})};export{i as t};
