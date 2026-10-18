@@ -1,11 +1,13 @@
+import { motion, AnimatePresence } from 'motion/react';
 import { useState } from 'react';
 // Ant Design Resources
 import { QuestionCircleOutlined } from '@ant-design/icons';
-import { Button, Flex, Input, Popover, Space } from 'antd';
+import { Button, Flex, Input, Popover, Space, Tooltip } from 'antd';
 // Types
 import type { GamePlayers, GamePlayer } from 'types/game';
 import type { SuspectCardData, TestimonyStatementCardData } from 'types/tdr';
 // Hooks
+import { useCountdown } from '@hooks/useCountdown';
 import { useLanguage } from '@hooks/useLanguage';
 // Components
 import { SendButton } from '@components/buttons/SendButton';
@@ -17,6 +19,7 @@ import { PlayersTurnOrder } from '@components/players/PlayersTurnOrder';
 import { Step, type StepProps } from '@components/steps/Step';
 import { RuleInstruction } from '@components/text/RuleInstruction';
 import { StepTitle } from '@components/text/StepTitle';
+import { TimerBar } from '@components/timers/TimerBar';
 // Internal
 import type { SubmitPromptPayload } from './utils/types';
 import { CharactersBoard } from './components/CharactersBoard';
@@ -31,6 +34,7 @@ type StepSelectPromptProps = {
   onSubmitPrompt: (payload: SubmitPromptPayload) => void;
   onTriggerGuessing: () => void;
   activePlayerId: UID;
+  waitDuration: number;
 } & Pick<StepProps, 'announcement'>;
 
 export function StepSelectPrompt({
@@ -43,12 +47,21 @@ export function StepSelectPrompt({
   onSubmitPrompt,
   onTriggerGuessing,
   activePlayerId,
+  waitDuration,
 }: StepSelectPromptProps) {
   const [typedQuestion, setTypedQuestion] = useState('');
+  const [disableSubmit, setDisableSubmit] = useState(true);
   const { translate } = useLanguage();
 
   const suggestedQuestions = user.suggestedQuestions || [];
   const { targetPlayerId, guesserPlayerId } = user;
+
+  // Timer to make the submit button available, this allows other players to react to the previous answer first
+  const { timeLeft } = useCountdown({
+    duration: waitDuration,
+    autoStart: true,
+    onExpire: () => setDisableSubmit(false),
+  });
 
   return (
     <Step
@@ -96,7 +109,7 @@ export function StepSelectPrompt({
           />
           <SendButton
             size="large"
-            disabled={typedQuestion.trim().length < 5}
+            disabled={disableSubmit || typedQuestion.trim().length < 5}
             onClick={() => onSubmitPrompt({ question: typedQuestion })}
           >
             <Translate
@@ -120,15 +133,31 @@ export function StepSelectPrompt({
               style={{ maxWidth: 480 }}
             >
               {suggestedQuestions.map((suggestedQuestion: TestimonyStatementCardData) => (
-                <Button
+                <Tooltip
                   key={suggestedQuestion.id}
-                  style={{
-                    whiteSpace: 'normal',
-                  }}
-                  onClick={() => onSubmitPrompt({ questionId: suggestedQuestion.id })}
+                  title={
+                    disableSubmit ? (
+                      <Translate
+                        en="Wait {seconds} seconds so the players have time to react to the previous answer before selecting the next question."
+                        pt="Aguarde {seconds} segundos para que os jogadores tenham tempo de reagir à resposta anterior antes de selecionar a próxima pergunta."
+                        values={{ seconds: waitDuration }}
+                      />
+                    ) : undefined
+                  }
                 >
-                  {suggestedQuestion.statement}
-                </Button>
+                  <span className="full-width">
+                    <Button
+                      block
+                      style={{
+                        whiteSpace: 'normal',
+                      }}
+                      onClick={() => onSubmitPrompt({ questionId: suggestedQuestion.id })}
+                      disabled={disableSubmit}
+                    >
+                      {suggestedQuestion.statement}
+                    </Button>
+                  </span>
+                </Tooltip>
               ))}
             </Flex>
           }
@@ -160,7 +189,10 @@ export function StepSelectPrompt({
             }
             onConfirm={onTriggerGuessing}
           >
-            <Button size="large">
+            <Button
+              size="large"
+              disabled={disableSubmit}
+            >
               <Translate
                 pt="Adivinhar"
                 en="Guess"
@@ -169,6 +201,23 @@ export function StepSelectPrompt({
           </Popconfirm>
         )}
       </SpaceContainer>
+
+      <AnimatePresence initial={false}>
+        {timeLeft > 0 && (
+          <motion.div
+            key="prompt-timer"
+            className="full-width"
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            <TimerBar
+              value={timeLeft}
+              total={waitDuration}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <SpaceContainer>
         <CharactersBoard

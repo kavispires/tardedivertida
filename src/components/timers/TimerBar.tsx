@@ -33,8 +33,11 @@ export function TimerBar({
     <Progress
       percent={percentage}
       steps={steps}
+      status={status}
+      strokeLinecap={strokeLinecap}
       showInfo={false}
       style={{ marginBottom: '1rem' }}
+      styles={{ track: { transition: 'width 1.1s linear' } }}
       size={steps && steps > 30 ? 'small' : undefined}
       type={type}
       {...props}

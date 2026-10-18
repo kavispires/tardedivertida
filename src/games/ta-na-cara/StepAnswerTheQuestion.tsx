@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 // Ant Design Resources
-import { Flex, Space } from 'antd';
+import { Flex, Modal, Space } from 'antd';
 // Types
 import type { GamePlayers, GamePlayer } from 'types/game';
 import type { SuspectCardData as SuspectCardType, TestimonyStatementCardData } from 'types/tdr';
@@ -68,46 +68,54 @@ export function StepAnswerTheQuestion({
     >
       <StepTitle>
         <Translate
-          pt="Todos, respondam:"
-          en="Everyone, answer:"
+          pt="Hora de responder"
+          en="Time to answer"
         />
       </StepTitle>
 
-      <div className="answer-board mb-4">
-        {playerSuspect && (
-          <SuspectCard
-            width={cardWidth}
-            suspect={playerSuspect}
-          />
-        )}
-        <Title
-          colorScheme="light"
-          size="x-small"
-          level={3}
-          className="answer-board__question"
-        >
-          {currentQuestion.statement}
-        </Title>
+      <Modal
+        open={!user.ready}
+        title={
+          <Title
+            colorScheme="light"
+            size="x-small"
+            level={3}
+            className="answer-board__question"
+          >
+            {currentQuestion.statement}?
+          </Title>
+        }
+        closable={false}
+        footer={null}
+      >
+        <div className="answer-board mb-4">
+          {playerSuspect && (
+            <SuspectCard
+              width={cardWidth}
+              suspect={playerSuspect}
+            />
+          )}
 
-        <Flex gap={6}>
-          <AnswerNoButton
-            onClick={() => user.currentAnswer === undefined && onSubmitAnswer({ answer: -2 })}
-            disabled={user.currentAnswer && user.currentAnswer !== -2}
-          />
-          <AnswerKindaNoButton
-            onClick={() => user.currentAnswer === undefined && onSubmitAnswer({ answer: -1 })}
-            disabled={user.currentAnswer && user.currentAnswer !== -1}
-          />
-          <AnswerMaybeYesButton
-            onClick={() => user.currentAnswer === undefined && onSubmitAnswer({ answer: 1 })}
-            disabled={user.currentAnswer && user.currentAnswer !== 1}
-          />
-          <AnswerYesButton
-            onClick={() => user.currentAnswer === undefined && onSubmitAnswer({ answer: 2 })}
-            disabled={user.currentAnswer && user.currentAnswer !== 2}
-          />
-        </Flex>
-      </div>
+          <Flex gap={6}>
+            <AnswerNoButton
+              onClick={() => user.currentAnswer === undefined && onSubmitAnswer({ answer: -2 })}
+              disabled={user.currentAnswer && user.currentAnswer !== -2}
+            />
+            <AnswerKindaNoButton
+              onClick={() => user.currentAnswer === undefined && onSubmitAnswer({ answer: -1 })}
+              disabled={user.currentAnswer && user.currentAnswer !== -1}
+            />
+            <AnswerMaybeYesButton
+              onClick={() => user.currentAnswer === undefined && onSubmitAnswer({ answer: 1 })}
+              disabled={user.currentAnswer && user.currentAnswer !== 1}
+            />
+            <AnswerYesButton
+              onClick={() => user.currentAnswer === undefined && onSubmitAnswer({ answer: 2 })}
+              disabled={user.currentAnswer && user.currentAnswer !== 2}
+            />
+          </Flex>
+        </div>
+      </Modal>
 
       <Space align="start">
         <CharactersBoard

@@ -10,3 +10,5 @@ export const TA_NA_CARA_ACTIONS = {
   SUBMIT_GUESS: 'SUBMIT_GUESS',
   TRIGGER_GUESSING: 'TRIGGER_GUESSING',
 } as const;
+
+export const WAIT_DURATION = 45;

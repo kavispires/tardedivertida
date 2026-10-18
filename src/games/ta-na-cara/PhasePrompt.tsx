@@ -17,7 +17,7 @@ import { StepSwitcher } from '@components/steps/StepSwitcher';
 import { ViewIf } from '@components/views/ViewIf';
 // Internal
 import { useOnSubmitPromptAPIRequest, useOnTriggerGuessingAPIRequest } from './utils/api-requests';
-import { TA_NA_CARA_PHASES } from './utils/constants';
+import { TA_NA_CARA_PHASES, WAIT_DURATION } from './utils/constants';
 import type { PhasePromptState } from './utils/types';
 import { useCharacterEliminationCache } from './utils/useCharacterEliminationCache';
 import { StepSelectPrompt } from './StepSelectPrompt';
@@ -93,6 +93,7 @@ export function PhasePrompt({ state, players, user }: PhaseProps<PhasePromptStat
               questionsHistory={state.questionsHistory}
               onSubmitPrompt={onSubmitPrompt}
               onTriggerGuessing={onTriggerGuessing}
+              waitDuration={state.round.current === 1 ? 5 : WAIT_DURATION}
             />
           </ViewIf>
           <ViewIf condition={!isUserTheActivePlayer}>
