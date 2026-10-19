@@ -78,8 +78,8 @@ export function PhaseMovieSelection({ state, players, user }: PhaseProps<PhaseMo
           <Surface contained>
             {state.round.current}
             <Translate
-              pt="de"
-              en="of"
+              pt=" de "
+              en=" of "
             />
             {state.round.total}
           </Surface>

@@ -2,10 +2,10 @@
   "$schema": "../../utils/game-info.schema.json",
   "gameCode": "V",
   "gameName": "vamos-ao-cinema",
-  "version": "2.0.63",
+  "version": "2.0.64",
   "release": "stable",
   "releaseDate": "2023-01-14",
-  "updatedAt": 1787431638061,
+  "updatedAt": 1792437934275,
   "available": true,
   "title": {
     "pt": "Vamos Ao Cinema",
