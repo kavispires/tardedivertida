@@ -56,7 +56,7 @@ export function DailyVitral({ data }: DailyVitralProps) {
     getBorders,
     correctPieces,
   } = useVitralEngine(data, initialState);
-  const imageUrl = useTDImageCardUrl(data.cardId);
+  const imageUrl = useTDImageCardUrl(data.cardId, 'images');
 
   return (
     <Layout>

@@ -2,10 +2,10 @@
   "$schema": "../../utils/game-info.schema.json",
   "gameCode": "V",
   "gameName": "vice-campeao",
-  "version": "2.1.5",
+  "version": "2.1.6",
   "release": "stable",
   "releaseDate": "2025-04-08",
-  "updatedAt": 1787431638367,
+  "updatedAt": 1796785350629,
   "available": true,
   "title": {
     "pt": "Vice-Campeão",

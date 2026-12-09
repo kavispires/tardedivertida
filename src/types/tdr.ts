@@ -167,6 +167,44 @@ export type BossIdeaCardData = {
    */
   disabled?: boolean;
 };
+
+/**
+ * Character Archetype
+ * Used for: character-archetypes
+ */
+export type CharacterArchetypeData = {
+  /**
+   * Unique identifier for the archetype
+   */
+  id: UID;
+  /**
+   * The name of the archetype
+   */
+  name: string;
+  /**
+   * The group the archetype belongs to
+   */
+  group: 'authority' | 'courage' | 'creativity' | 'darkness' | 'innocence' | 'love' | 'passion' | 'wisdom';
+  /**
+   * The positive aspect and description of the archetype
+   */
+  positive: {
+    aspect: string;
+    description: string;
+  };
+  /**
+   * The negative aspect and description of the archetype
+   */
+  negative: {
+    aspect: string;
+    description: string;
+  };
+  /**
+   * Flag indicating if the archetype is official
+   */
+  official: boolean;
+};
+
 /**
  * Choice Card
  * Used for: choices
@@ -1155,9 +1193,9 @@ export type DailyDiagramItemData = {
    */
   stressedSyllable?: number;
   /**
-   * The list of rules the item agrees with
+   * The list of rules the item agrees with by number (actual rule id is ddr-<number>-pt)
    */
-  rules: string[];
+  rules: number[];
   /**
    * The date in milliseconds the rule was last updated
    */
@@ -1383,6 +1421,7 @@ export type SuspectStyleVariant = 'gb' | 'rl' | 'px' | 'fx' | (string & NonNulla
 
 /**
  * Enforces a format like "85|-2|0.8" or "85|-2"
+ * (y-position percentage|angle in degrees|scale)
  */
 type SuspectPackedTransformString = `${number}|${number}|${number}` | `${number}|${number}`;
 
@@ -1434,6 +1473,7 @@ export type SuspectCardData = {
    * The age range of the suspect
    */
   age:
+    | '0'
     | '0-10'
     | '18-21'
     | '21-30'
@@ -1495,7 +1535,7 @@ export type SuspectExtendedInfoData = {
    */
   occupation: string;
   /**
-   * MBTI personality type of the suspect
+   * MBTI personality type of the suspect (auto-inferred from testimonies)
    */
   mbti:
     | 'INTJ'
@@ -1516,7 +1556,7 @@ export type SuspectExtendedInfoData = {
     | 'ESFP'
     | (string & NonNullable<unknown>);
   /**
-   * Zodiac sign of the suspect
+   * Zodiac sign of the suspect (auto-inferred from testimonies)
    */
   zodiacSign:
     | 'aries'
@@ -1533,7 +1573,7 @@ export type SuspectExtendedInfoData = {
     | 'pisces'
     | (string & NonNullable<unknown>);
   /**
-   * Alignment of the suspect
+   * Alignment of the suspect (auto-inferred from testimonies)
    */
   alignment:
     | 'lawful-good'
@@ -1548,20 +1588,23 @@ export type SuspectExtendedInfoData = {
     | (string & NonNullable<unknown>);
   /**
    * Sexual orientation of the suspect
+   * @deprecated No longer included in suspects-extended-info.
    */
-  sexualOrientation: 'straight' | 'gay' | 'bisexual' | 'other' | (string & NonNullable<unknown>);
+  sexualOrientation?: 'straight' | 'gay' | 'bisexual' | 'other' | (string & NonNullable<unknown>);
   /**
    * Ethnicity of the suspect
    */
   ethnicity: string;
   /**
    * Economic class of the suspect
+   * @deprecated No longer included in suspects-extended-info.
    */
-  economicClass: 'lower' | 'middle' | 'upper' | (string & NonNullable<unknown>);
+  economicClass?: 'lower' | 'middle' | 'upper' | (string & NonNullable<unknown>);
   /**
    * Education level of the suspect
+   * @deprecated No longer included in suspects-extended-info.
    */
-  educationLevel: 'none' | 'basic' | 'college' | 'high' | (string & NonNullable<unknown>);
+  educationLevel?: 'none' | 'basic' | 'college' | 'high' | (string & NonNullable<unknown>);
   /**
    * Tags for the suspect (e.g. religious, athletic, artistic, drunk, gamer, foodie, etc.)
    */

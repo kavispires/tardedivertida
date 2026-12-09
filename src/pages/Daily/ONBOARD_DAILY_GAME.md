@@ -354,7 +354,7 @@ import { getSuspectImageId } from '@pages/Daily/utils';
 <ImageCard imageId={imageId} />
 
 // For single card URL
-const imageUrl = useTDImageCardUrl(cardId);
+const imageUrl = useTDImageCardUrl(cardId, 'images');
 ```
 
 **Games using Image Cards**: Investigacao, Portais, Vitral

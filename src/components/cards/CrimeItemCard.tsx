@@ -7,7 +7,7 @@ import type { CrimesHediondosCardData } from 'types/tdr';
 // Hooks
 import { useDevFeatures } from '@hooks/useDevFeatures';
 import { useLanguage } from '@hooks/useLanguage';
-import { useTDBaseUrl } from '@hooks/useTDBaseUrl';
+import { useTDImageCardUrl } from '@hooks/useTDImageCardUrl';
 // Components
 import { ImageBlurButtonContainer } from '@components/image-cards/ImageBlurButtonContainer';
 import { DualTranslate } from '@components/language/DualTranslate';
@@ -51,8 +51,8 @@ export function CrimeItemCard({
 }: CrimeItemCardProps) {
   const { translate } = useLanguage();
   const { isDebugEnabled } = useDevFeatures();
-  const baseUrl = useTDBaseUrl('images');
-  const backgroundImage = `back/crime${capitalize(item.type)}`;
+
+  const imageUrl = useTDImageCardUrl(`back/crime${capitalize(item.type)}`, 'images');
 
   return (
     <ImageBlurButtonContainer cardId={item.id}>
@@ -66,7 +66,7 @@ export function CrimeItemCard({
         )}
         style={{
           width: cardWidth,
-          backgroundImage: `url(${baseUrl}/${backgroundImage}.jpg)`,
+          backgroundImage: `url(${imageUrl})`,
           ...(activeColor && isSelected ? { borderColor: activeColor, backgroundColor: activeColor } : {}),
         }}
       >
@@ -102,8 +102,7 @@ export function CrimeItemBackgroundCard({
   cardWidth,
   className = '',
 }: Pick<CrimeItemCardProps, 'cardWidth' | 'className'> & { id: 'blank' | 'x' | 'weapon' | 'evidence' }) {
-  const baseUrl = useTDBaseUrl('images');
-  const backgroundImage = `back/crime${capitalize(id)}`;
+  const imageUrl = useTDImageCardUrl(`back/crime${capitalize(id)}`, 'images');
 
   return (
     <div
@@ -115,7 +114,7 @@ export function CrimeItemBackgroundCard({
       )}
       style={{
         width: cardWidth,
-        backgroundImage: `url(${baseUrl}/${backgroundImage}.jpg)`,
+        backgroundImage: `url(${imageUrl})`,
       }}
     >
       .

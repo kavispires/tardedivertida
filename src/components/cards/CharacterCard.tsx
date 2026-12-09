@@ -8,6 +8,7 @@ import type { ContenderCardData } from 'types/tdr';
 import { useBlurCards } from '@hooks/useBlurCards';
 import { useLanguage } from '@hooks/useLanguage';
 import { useTDBaseUrl } from '@hooks/useTDBaseUrl';
+import { useTDImageCardUrl } from '@hooks/useTDImageCardUrl';
 // Components
 import { ImageBlurButtonContainer } from '@components/image-cards/ImageBlurButtonContainer';
 import { DualTranslate } from '@components/language/DualTranslate';
@@ -52,12 +53,10 @@ export function CharacterCard({
 }: CharacterCardProps) {
   const { translate } = useLanguage();
   const { shouldBeBlurred } = useBlurCards();
-  const imagesBaseUrl = useTDBaseUrl('images');
   const assetsBaseUrl = useTDBaseUrl('assets');
+  const imageUrl = useTDImageCardUrl(character.id, 'images');
 
   const isBlurred = shouldBeBlurred(character.id);
-
-  const imageURL = character.id.replace(/-/g, '/');
 
   const description = {
     pt: character.description?.pt || character.name.pt,
@@ -92,7 +91,7 @@ export function CharacterCard({
             />
           )}
           <Image
-            src={`${imagesBaseUrl}/${imageURL}.jpg`}
+            src={`${imageUrl}.jpg`}
             width={size}
             className={clsx(styles.characterCardImage, isBlurred && styles.characterCardImageBlur)}
             fallback={`${assetsBaseUrl}/game/w-no-image.jpg`}

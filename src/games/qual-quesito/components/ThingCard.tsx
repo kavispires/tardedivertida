@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 // Hooks
-import { useTDBaseUrl } from '@hooks/useTDBaseUrl';
+import { useTDImageCardUrl } from '@hooks/useTDImageCardUrl';
 // Components
 import { ItemSprite } from '@components/cards/ItemCard';
 import { DualTranslate } from '@components/language/DualTranslate';
@@ -14,8 +14,7 @@ type ThingCardProps = {
 
 export function ThingCard({ itemId, name, width, maskImage }: ThingCardProps) {
   const colorId = Number.parseInt(itemId.replace('item-', ''), 10) % 10;
-  const baseUrl = useTDBaseUrl('images');
-  const backgroundUrl = `${baseUrl}/square-background.jpg`;
+  const backgroundUrl = useTDImageCardUrl('square-background', 'images');
 
   return (
     <div

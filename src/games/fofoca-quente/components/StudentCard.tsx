@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import { Flex } from 'antd';
 // Hooks
 import { useLanguage } from '@hooks/useLanguage';
-import { useTDBaseUrl } from '@hooks/useTDBaseUrl';
+import { useTDImageCardUrl } from '@hooks/useTDImageCardUrl';
 // Utils
 import { getAnimationClass } from '@utils/helpers';
 // Internal
@@ -18,8 +18,7 @@ type StudentCardProps = {
 };
 
 export function StudentCard({ student, socialGroup, showInfo, className }: StudentCardProps) {
-  const baseUrl = useTDBaseUrl('images');
-  const studentImageURL = student.id.replace(/-/g, '/');
+  const imageUrl = useTDImageCardUrl(student.id, 'images');
   const { translate } = useLanguage();
   return (
     <div
@@ -32,7 +31,7 @@ export function StudentCard({ student, socialGroup, showInfo, className }: Stude
         className,
       )}
       style={{
-        backgroundImage: `url(${baseUrl}/${studentImageURL}.jpg)`,
+        backgroundImage: `url(${imageUrl})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         borderColor: socialGroup?.colors?.primary,

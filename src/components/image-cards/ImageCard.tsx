@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { Image, type ImageProps } from 'antd';
 // Hooks
 import { useBlurCards } from '@hooks/useBlurCards';
-import { useTDBaseUrl } from '@hooks/useTDBaseUrl';
+import { useTDImageCardUrl } from '@hooks/useTDImageCardUrl';
 // Utils
 import { PUBLIC_URL } from '@utils/constants';
 // Images
@@ -67,7 +67,7 @@ export const ImageCard = ({
   ...rest
 }: ImageCardProps) => {
   const { shouldBeBlurred } = useBlurCards();
-  const baseUrl = useTDBaseUrl(classic ? 'classic' : 'images');
+  const baseUrl = useTDImageCardUrl(cardId, classic ? 'classic' : 'images');
 
   const { imageURL, fallbackName, placeholderHeight } = useMemo(() => {
     const imageURL = cardId.replace(/-/g, '/');

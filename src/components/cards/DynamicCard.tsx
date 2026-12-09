@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
 // Hooks
-import { useTDBaseUrl } from '@hooks/useTDBaseUrl';
+import { useTDImageCardUrl } from '@hooks/useTDImageCardUrl';
 // Sass
 import styles from './DynamicCard.module.scss';
 
@@ -152,13 +152,11 @@ export function DynamicCard({
   style,
   ...rest
 }: DynamicCardProps) {
-  const baseUrl = useTDBaseUrl('images');
+  const imageUrl = useTDImageCardUrl(backgroundImageId ?? '', 'images');
 
   if (!backgroundImageId) {
     return null;
   }
-
-  const imageURL = backgroundImageId.replace(/-/g, '/');
 
   return (
     <div
@@ -166,7 +164,7 @@ export function DynamicCard({
       style={{
         width: `${width}px`,
         height: `${width * aspectRatio}px`,
-        backgroundImage: `url(${baseUrl}/${imageURL}.jpg)`,
+        backgroundImage: `url(${imageUrl})`,
         ...style,
       }}
       {...rest}

@@ -2,7 +2,7 @@ import clsx from 'clsx';
 // Ant Design Resources
 import { Image } from 'antd';
 // Hooks
-import { useTDBaseUrl } from '@hooks/useTDBaseUrl';
+import { useTDImageCardUrl } from '@hooks/useTDImageCardUrl';
 // Components
 import { DynamicCard } from '@components/cards/DynamicCard';
 import { ComponentPreview } from '@components/general/ComponentPreview';
@@ -17,8 +17,8 @@ type RunCardProps = {
 };
 
 function RunCardBase({ card, width = 128 }: RunCardProps) {
-  const baseUrl = useTDBaseUrl('images');
-  const imageURL = card.imageId.replace(/-/g, '/');
+  const imageURL = useTDImageCardUrl(card.imageId, 'images');
+  const backgroundUrl = useTDImageCardUrl('td-d0-00', 'images');
 
   return (
     <DynamicCard
@@ -34,8 +34,8 @@ function RunCardBase({ card, width = 128 }: RunCardProps) {
         width="90cqw"
       >
         <Image
-          src={`${baseUrl}/${imageURL}.jpg`}
-          fallback={`${baseUrl}/td/d0/00.jpg`}
+          src={`${imageURL}.jpg`}
+          fallback={`${backgroundUrl}.jpg`}
           preview={false}
           className="run-card__image"
         />

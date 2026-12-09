@@ -2,10 +2,10 @@
   "$schema": "../../utils/game-info.schema.json",
   "gameCode": "Q",
   "gameName": "qual-quesito",
-  "version": "1.0.62",
+  "version": "1.0.63",
   "release": "stable",
   "releaseDate": "2026-01-01",
-  "updatedAt": 1787431636497,
+  "updatedAt": 1796785350197,
   "available": true,
   "title": {
     "pt": "Qual O Quesito?",

@@ -215,7 +215,7 @@ export const InfiniteVitraisPuzzle: React.FC<InfiniteVitraisPuzzleProps> = ({
   onSaveProgress,
   width,
 }) => {
-  const imageUrl = useTDImageCardUrl(data.cardId);
+  const imageUrl = useTDImageCardUrl(data.cardId, 'images');
   const queryClient = useQueryClient();
 
   const totalSlots = data.pieces ? data.pieces.length : 0;

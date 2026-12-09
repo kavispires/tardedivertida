@@ -5,6 +5,7 @@ import { Image, Tooltip } from 'antd';
 import { useBlurCards } from '@hooks/useBlurCards';
 import { useCardWidth } from '@hooks/useCardWidth';
 import { useTDBaseUrl } from '@hooks/useTDBaseUrl';
+import { useTDImageCardUrl } from '@hooks/useTDImageCardUrl';
 // Components
 import { ItemCard } from '@components/cards/ItemCard';
 import { ImageBlurButtonContainer } from '@components/image-cards/ImageBlurButtonContainer';
@@ -35,10 +36,9 @@ export function WordGridHeader(props: WordGridHeaderProps) {
 
 function WordGridHeaderContender({ cell }: WordGridHeaderProps) {
   const { shouldBeBlurred } = useBlurCards();
-  const baseUrl = useTDBaseUrl('images');
+  const imageUrl = useTDImageCardUrl(cell.id ?? '', 'images');
+  const assetsBaseUrl = useTDBaseUrl('assets');
   const cardWidth = useCardWidth(8, { gap: 16, minWidth: 30, maxWidth: 100 });
-
-  const imageURL = cell.id?.replace(/-/g, '/');
 
   const isBlurred = shouldBeBlurred(cell.id);
   return (
@@ -51,10 +51,10 @@ function WordGridHeaderContender({ cell }: WordGridHeaderProps) {
       </Tooltip>
 
       <Image
-        src={`${baseUrl}/${imageURL}.jpg`}
+        src={`${imageUrl}.jpg`}
         width={cardWidth}
         className={clsx('w-contender-image', isBlurred && 'w-contender-image--blur')}
-        fallback={`${baseUrl}/game/w-no-image.jpg`}
+        fallback={`${assetsBaseUrl}/game/w-no-image.jpg`}
         alt={cell.text}
       />
     </div>

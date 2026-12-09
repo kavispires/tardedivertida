@@ -11,7 +11,7 @@ import styles from './ImageBackground.module.scss';
 export function ImageBackground() {
   const info = useGameInfoContext();
   const gameAppearance = useGameAppearance();
-  const baseUrl = useTDBaseUrl('images');
+  const baseUrl = useTDBaseUrl('assets');
 
   if (gameAppearance?.videoBackground) {
     return null;
