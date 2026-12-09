@@ -1,0 +1,1 @@
+import{cr as e,qt as t}from"./antd-vendor-BP2SqY9g.js";import{t as n}from"./DebugOnly-o-bThEPD.js";import{n as r}from"./bootstrap-vendor-D1oO0AX7.js";var i=r();function a({children:r,ghost:a,type:o,...s}){return(0,i.jsx)(n,{devOnly:!0,children:(0,i.jsx)(e,{icon:(0,i.jsx)(t,{}),ghost:a??!0,type:o??`primary`,...s,children:r})})}export{a as t};

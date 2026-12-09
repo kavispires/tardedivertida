@@ -1,0 +1,1 @@
+import{t as e}from"./ClockIcon-BGc7m150.js";import{t}from"./MetricHighlight-xp75_m4b.js";import{n}from"./bootstrap-vendor-D1oO0AX7.js";var r=n();function i(n){return(0,r.jsx)(t,{icon:(0,r.jsx)(e,{}),...n})}export{i as t};

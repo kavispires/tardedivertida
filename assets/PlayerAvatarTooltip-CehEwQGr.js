@@ -1,1 +1,0 @@
-import{n as e}from"./bootstrap-vendor-CI5gzBSh.js";import{hr as t}from"./antd-vendor-DHBb4fCn.js";import{t as n}from"./PlayerAvatar-Bxa01elb.js";var r=e();function i({player:e,tooltipProps:i,...a}){return(0,r.jsx)(t,{title:e.name,...i,children:(0,r.jsx)(n,{avatarId:e.avatarId,...a})})}export{i as t};

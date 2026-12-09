@@ -1,0 +1,1 @@
+import{t as e}from"./useDevFeatures-CY8dBqbZ.js";import{n as t}from"./bootstrap-vendor-D1oO0AX7.js";var n=t();function r({children:t,div:r=!1,dev:i=!1,devOnly:a=!1}){let{isDebugEnabled:o,isDevEnv:s}=e();return a?r&&s?(0,n.jsx)(`div`,{children:t}):s?t:null:i&&s||o?r?(0,n.jsx)(`div`,{children:t}):(0,n.jsx)(n.Fragment,{children:t}):null}export{r as t};

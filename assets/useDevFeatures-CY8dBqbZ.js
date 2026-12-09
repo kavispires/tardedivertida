@@ -1,0 +1,1 @@
+import"./helpers-BA25-iQ3.js";import{r as e}from"./useGlobalState-D7O7e4g_.js";function t(){let[t,n]=e(`isDebugEnabled`);return{isDevEnv:!1,isDebugEnabled:t,toggleDevFeatures:()=>{n(!t)}}}export{t};

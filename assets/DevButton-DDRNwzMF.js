@@ -1,1 +1,0 @@
-import{n as e}from"./bootstrap-vendor-CI5gzBSh.js";import{cr as t,qt as n}from"./antd-vendor-DHBb4fCn.js";import{t as r}from"./DebugOnly-_PK_LAr2.js";var i=e();function a({children:e,ghost:a,type:o,...s}){return(0,i.jsx)(r,{devOnly:!0,children:(0,i.jsx)(t,{icon:(0,i.jsx)(n,{}),ghost:a??!0,type:o??`primary`,...s,children:e})})}export{a as t};

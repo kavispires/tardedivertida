@@ -1,0 +1,1 @@
+import{Ar as e}from"./antd-vendor-BP2SqY9g.js";import{n as t}from"./bootstrap-vendor-D1oO0AX7.js";var n=t();function r({className:t,...r}){return(0,n.jsx)(`button`,{className:e(`button-reset`,t),...r})}export{r as t};

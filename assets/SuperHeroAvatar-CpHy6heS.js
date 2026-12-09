@@ -1,0 +1,1 @@
+import{t as e}from"./CustomAvatarWrapper-CENQ3MJw.js";import{n as t}from"./bootstrap-vendor-D1oO0AX7.js";var n=`/tardedivertida/assets/super-heroes-BoxNuE4M.svg`,r=t(),i=t=>(0,r.jsx)(e,{sprite:n,prefix:`super-hero`,...t});export{i as t};
