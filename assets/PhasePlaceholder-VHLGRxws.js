@@ -1,0 +1,1 @@
+import{o as e}from"./Session-BUkYEjV8.js";import{n as t}from"./bootstrap-vendor-D1oO0AX7.js";var n=t();function r({state:t}){return(0,n.jsx)(e,{phase:`ANY`,allowedPhase:`ANY`,className:`phase-placeholder`,children:t?.phase??`Unknown Phase`})}export{r as t};

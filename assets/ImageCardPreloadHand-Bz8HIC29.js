@@ -1,0 +1,1 @@
+import{t as e}from"./ImageCard-CtcH9ztC.js";import{n as t}from"./bootstrap-vendor-D1oO0AX7.js";var n={imageCardPreloadHand:`_imageCardPreloadHand_io7q2_1`},r=t();function i({hand:t}){return t?(0,r.jsx)(`div`,{className:n.imageCardPreloadHand,children:t.map(t=>(0,r.jsx)(e,{cardId:t,cardWidth:1,preview:!1},`pre-load-${t}`))}):(0,r.jsx)(`span`,{})}export{i as t};

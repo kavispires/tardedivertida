@@ -1,1 +1,0 @@
-function e(e,t){let n=`https://www.kavispires.com`,r=e.replace(/-/g,`/`);return t===`classic`?`${n}/td-classic/images/${r}.jpg`:r.startsWith(`td`)?`${n}/td-images-decks/images//${r}.jpg`:`${n}/td-images/images/${r}.jpg`}export{e as t};
